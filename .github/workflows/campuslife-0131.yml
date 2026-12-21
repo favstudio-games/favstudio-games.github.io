@@ -1,0 +1,37 @@
+name: CampusLife Windows 0.13.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/campuslife-0131.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble verified Electron portable
+        run: |
+          set -eu
+          mkdir -p dist
+          base64 -d .github/CampusLife_v0.13.1_patch.zip.b64 > dist/CampusLife_v0.13.1_patch.zip
+          echo 'a18ee11a0c4afbe36e7fcfac3b9b74d957f3c92365a85a1f1e822f32f809e879  dist/CampusLife_v0.13.1_patch.zip' | sha256sum -c
+          curl -fLsS --retry 3 -o electron.zip https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip
+          echo '995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3  electron.zip' | sha256sum -c
+          unzip -q electron.zip -d CampusLife
+          mv CampusLife/electron.exe CampusLife/CampusLife.exe
+          rm -f CampusLife/resources/default_app.asar
+          find CampusLife/locales -name '*.pak' ! -name 'en-US.pak' ! -name 'zh-CN.pak' ! -name 'zh-TW.pak' -delete
+          unzip -qo dist/CampusLife_v0.13.1_patch.zip -d CampusLife
+          mv CampusLife/打开游戏.txt CampusLife/更新说明.txt
+          printf '飞舞工作室 · 科研人生 v0.13.1\n全部解压到新文件夹，双击 CampusLife.exe。存档菜单可导入导出。F8 切换桌宠，Ctrl + Q 保存退出。\n' > CampusLife/打开游戏.txt
+          test -s CampusLife/resources/app.asar
+          zip -qr -6 CampusLife_v0.13.1_win-x64.zip CampusLife
+          unzip -tq CampusLife_v0.13.1_win-x64.zip
+      - name: Publish Windows ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create campuslife-v0.13.1 --target "$GITHUB_SHA" --title '科研人生 v0.13.1 · Windows' --notes 'Windows x64。首次使用请下载 win-x64.zip，已有 v0.13.0 请退出后将 patch.zip 覆盖至原目录。' CampusLife_v0.13.1_win-x64.zip dist/CampusLife_v0.13.1_patch.zip
+
