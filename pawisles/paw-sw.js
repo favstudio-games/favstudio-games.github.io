@@ -1,4 +1,4 @@
-const ver='pawisles-24dec-h',root=self.registration.scope,assets=["index.html", "paw.webmanifest", "paw192.png", "paw512.png", "pi-games.js", "pi-maze0.webp", "pi-maze1.webp", "pi-maze2.webp", "pi-maze3.webp", "pi-maze4.webp", "pi-maze5.webp", "pi-meows.json", "pi-move0.webp", "pi-move1.webp", "pi-move2.webp", "pi-move3.webp", "pi-move4.webp", "pi-move5.webp", "pi-night.webp", "pi-room.webp", "pi-rsAtlas.webp", "pi-rsTown.webp", "pi-studio.webp", "pi-wool0.webp", "pi-wool1.webp", "pi-wool2.webp", "pi-wool3.webp", "pi-wool4.webp", "pi-wool5.webp"].map(n=>root+n)
+const ver='pawisles-24dec-fit',root=self.registration.scope,extra=root+"paw-dash.js",assets=["index.html", "paw.webmanifest", "paw192.png", "paw512.png", "pi-bookA.webp", "pi-bookB.webp", "pi-charms.webp", "pi-games-dash.js", "pi-maze0.webp", "pi-maze1.webp", "pi-maze2.webp", "pi-maze3.webp", "pi-maze4.webp", "pi-maze5.webp", "pi-meows.json", "pi-move0.webp", "pi-move1.webp", "pi-move2.webp", "pi-move3.webp", "pi-move4.webp", "pi-move5.webp", "pi-night.webp", "pi-room.webp", "pi-rsAtlas.webp", "pi-rsTown.webp", "pi-studio.webp", "pi-wool0.webp", "pi-wool1.webp", "pi-wool2.webp", "pi-wool3.webp", "pi-wool4.webp", "pi-wool5.webp"].map(n=>root+n)
 const sleep=t=>new Promise(f=>setTimeout(f,t))
 async function obtain(u,c){
  let err
@@ -20,6 +20,7 @@ async function obtain(u,c){
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(ver),q=assets.slice()
  await Promise.all(Array.from({length:3},async()=>{while(q.length)await obtain(q.shift(),c)}))
+ await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith('pawisles-')&&k!==ver)await caches.delete(k)
@@ -29,7 +30,7 @@ self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return
  const url=new URL(e.request.url),u=url.origin+url.pathname
  const page=u===root||u===root+'index.html'
- if(!page&&!assets.includes(u))return
+ if(!page&&u!==extra&&!assets.includes(u))return
  e.respondWith((async()=>{
  const c=await caches.open(ver),key=page?root+'index.html':u
  if(page&&url.search){try{let r=await fetch(e.request);if(r.ok)return r}catch{}}

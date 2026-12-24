@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-games.js?v=24h" as="script"><title>星屿 · 猫狗游戏屋</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-games-dash.js?v=dash2" as="script"><title>星屿 · 猫狗游戏屋</title>
 <meta id="pageTint" name="theme-color" content="#fff6e9"><style>#splash{position:fixed;inset:0;top:0;bottom:0;left:0;right:0;z-index:2147483647;background:#fff6ea;color:#67422f;font:16px system-ui,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center}#splash button{margin:20px auto;padding:10px 22px;background:#99412e;color:white;border:none;border-radius:30px}#splash [hidden]{display:none!important}#splash progress{accent-color:#b34932;width:210px;max-width:72vw}#splash p{margin:12px auto;max-width:82vw;font-size:14px}</style>
 <div id="splash" role="status"><div>
 <svg width="96" height="88" viewBox="0 0 100 90"><path d="M21 71L50 85 79 71" fill="#c55038"/><path d="M12 37 Q4 -7 19 8L35 21Q50 16 65 21L81 8Q96 -7 88 37C107 94 -7 94 12 37" stroke="#b37650" stroke-width="2" fill="#fffdf8"/><path fill="#ffc2b3" d="M15 14L29 25L17 31ZM85 14L71 25L83 31Z"/><g stroke="#e9a339" stroke-width="3" fill="#402a21"><circle cx="32" cy="45" r="9"/><circle cx="68" cy="45" r="9"/></g><g fill="white"><circle cx="29" cy="42" r="3"/><circle cx="65" cy="42" r="3"/></g><path fill="#ee9280" d="M44 54H56L50 61Z"/></svg>
@@ -2070,4 +2070,33 @@ html[data-theme=dark] :is(#shelf,.xcards,#xstage) :is(img,canvas,.art,.sceneCard
 <label><input id="auto" type="checkbox" checked> 自动标出排除位置</label><div class="row"><button onclick="this.closest('dialog').close()">回到棋盘</button></div></dialog>
 <dialog id="win"><svg class="winner" viewBox="0 0 1660 920" aria-hidden="true"><use href="#duo"/></svg><h2 id="foundCats">白猫都找到了！</h2><p id="result"></p><p id="newAwards"></p><div class="row"><button onclick="this.closest('dialog').close()">查看棋盘</button><button data-home>回大厅</button><button id="again">再来一局</button></div></dialog>
 <dialog id="confirm"><h2 id="question"></h2><p id="consequence"></p><div class="row"><button onclick="this.closest('dialog').close()">取消</button><button id="yes">确定</button></div></dialog>
-<script>window.pawStage(2)</script><script src="pi-games.js?v=24h" onerror="window.pawStage(0)"></script></body></html>
+<style>body .trinket{position:relative!important;display:block!important;width:84%!important;height:auto!important;aspect-ratio:1;overflow:hidden;margin:auto;filter:drop-shadow(0 2px 1px #6d302128);pointer-events:none}
+body .trinket img{position:absolute!important;width:400%!important;height:400%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;transform:none!important;margin:0!important;padding:0!important}
+body .wovenBack{box-sizing:border-box;display:grid;place-items:center;position:absolute;inset:6%;border:1.5px dashed #fff1bbaf;border-radius:12%;background:repeating-linear-gradient(45deg,transparent 0 4px,#fff1dc10 4px 5px)}
+body .wovenBack .trinket{width:74%!important;transform:rotate(-12deg)}
+.sceneCard>img.bookCover{position:absolute!important;top:0;width:200%!important;height:206%!important;max-height:none!important;max-width:none!important;object-fit:cover!important}
+.sceneCard .raceTag{position:absolute;top:7%;left:5%;padding:2px 9px;border-radius:16px;background:#b13f31;color:white;box-shadow:0 1px 5px #431d1938}
+.sceneCard .cutlines{position:absolute;inset:0;width:100%;height:100%;opacity:.8;filter:drop-shadow(0 1px 1px #4e2d15)}
+#gameBoard .lamp-board .lamp-wall{border-radius:12%;box-shadow:inset 0 3px #ffffff26,inset 0 -4px #290c173d,inset 0 0 0 2px #2e1a2436;text-shadow:0 2px #0004}
+#gameBoard .lamp-board .lamp-cell:not(.lamp-wall){border-radius:8%;box-shadow:inset 0 0 0 1px #96663a26,inset 0 -2px #87533814}
+#gameBoard .lamp-board .lamp-lit:not(.lamp-bad){box-shadow:inset 0 0 0 1px #efb75077,inset 0 0 10px #ffb42d70}
+#gameBoard .lamp-board .lamp-bulb:not(.lamp-bad){filter:drop-shadow(0 0 4px #ffbe4080)}
+body .beat-cell.target img{opacity:.96;transform:rotate(-8deg) scale(.89)}
+body .beat-cell.target{border-radius:7px;box-shadow:inset 0 0 0 2px #ffebc975,inset 0 -6px #48142040,inset 0 4px #ffffff33}
+body .trinket>svg{position:absolute;width:100%;height:100%;inset:0}
+html:not(.toysLoaded) body .trinket>img,.toysLoaded body .trinket>svg{display:none!important}
+body .wovenBack>svg{width:91%;height:91%;transform:rotate(-6deg)}
+</style><style>
+#club .xwide{height:auto;max-height:none;flex:none;align-items:center;min-width:0}
+#club .xwide>.puzzleWell{display:block;flex:none;width:100%;min-width:0;height:auto;max-height:none}
+#xstage .puzzleWell #xc{display:block;flex:none;object-fit:contain;margin:0 auto;padding:0;border:none;box-sizing:content-box}
+#club #xtray canvas,#xghost{aspect-ratio:1;object-fit:contain;height:auto!important;min-height:0!important;max-height:none!important;flex:none}
+body>#xpreview{position:fixed;inset:0;z-index:100001;display:block;width:100%;height:100%;max-height:none;max-width:none;object-fit:contain;background:#2a1728ed;pointer-events:none}
+@media(max-width:680px){
+ #club .xwide{display:block}
+ #club #xtray{display:grid;grid-auto-flow:column;grid-auto-columns:var(--pieceSize);grid-template-rows:repeat(2,var(--pieceSize));grid-template-columns:none;--pieceSize:clamp(57px,17vw,80px);align-items:center;justify-content:start;gap:4px;overflow-x:auto;overflow-y:hidden;max-height:none;height:auto;padding:5px 3px;margin-top:6px;touch-action:pan-x}
+ #club #xtray:empty{display:none}
+ #club #xtray canvas{width:var(--pieceSize)!important;height:var(--pieceSize)!important;max-width:none;max-height:none!important;flex:none}
+}
+@media(max-height:640px) and (max-width:680px){#club #xtray{grid-template-rows:var(--pieceSize)}}
+</style><script>window.pawStage(2)</script><script src="pi-games-dash.js?v=dash2" onerror="window.pawStage(0)"></script></body></html>
