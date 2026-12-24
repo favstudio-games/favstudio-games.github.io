@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-games-dash.js?v=dash2" as="script"><title>星屿 · 猫狗游戏屋</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-games-home.js?v=dash2" as="script"><title>星屿 · 猫狗游戏屋</title>
 <meta id="pageTint" name="theme-color" content="#fff6e9"><style>#splash{position:fixed;inset:0;top:0;bottom:0;left:0;right:0;z-index:2147483647;background:#fff6ea;color:#67422f;font:16px system-ui,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center}#splash button{margin:20px auto;padding:10px 22px;background:#99412e;color:white;border:none;border-radius:30px}#splash [hidden]{display:none!important}#splash progress{accent-color:#b34932;width:210px;max-width:72vw}#splash p{margin:12px auto;max-width:82vw;font-size:14px}</style>
 <div id="splash" role="status"><div>
 <svg width="96" height="88" viewBox="0 0 100 90"><path d="M21 71L50 85 79 71" fill="#c55038"/><path d="M12 37 Q4 -7 19 8L35 21Q50 16 65 21L81 8Q96 -7 88 37C107 94 -7 94 12 37" stroke="#b37650" stroke-width="2" fill="#fffdf8"/><path fill="#ffc2b3" d="M15 14L29 25L17 31ZM85 14L71 25L83 31Z"/><g stroke="#e9a339" stroke-width="3" fill="#402a21"><circle cx="32" cy="45" r="9"/><circle cx="68" cy="45" r="9"/></g><g fill="white"><circle cx="29" cy="42" r="3"/><circle cx="65" cy="42" r="3"/></g><path fill="#ee9280" d="M44 54H56L50 61Z"/></svg>
@@ -2099,4 +2099,39 @@ body>#xpreview{position:fixed;inset:0;z-index:100001;display:block;width:100%;he
  #club #xtray canvas{width:var(--pieceSize)!important;height:var(--pieceSize)!important;max-width:none;max-height:none!important;flex:none}
 }
 @media(max-height:640px) and (max-width:680px){#club #xtray{grid-template-rows:var(--pieceSize)}}
-</style><script>window.pawStage(2)</script><script src="pi-games-dash.js?v=dash2" onerror="window.pawStage(0)"></script></body></html>
+</style><style>#hall{--paper:#fffaf0;--ink:#563529;--muted:#815f50;--edge:#87502323;--berry:#b4392a}
+[data-theme=dark] #hall{--paper:#332c39;--ink:#fff1db;--muted:#e2c6b8;--edge:#ffd6ab2b;--berry:#ffab91}
+#hall #homeShell #shelf{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important;max-height:none!important;overflow:visible!important;margin:0!important;width:100%!important;padding:0 0 30px!important}
+.libraryBar,.catTabs,.libTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.libraryBar{justify-content:space-between;margin:16px 0}
+#hall .libraryBar button{padding:8px 14px;border-radius:24px;border:1px solid var(--edge);color:var(--ink);background:var(--paper);font-weight:700;box-shadow:none;min-height:40px}
+#hall .libraryBar button.xon{background:#b54231;color:white}
+#hall .libTools button{color:var(--berry)}
+.bookTile{position:relative;min-width:0;border-radius:19px;background:var(--paper);box-shadow:0 4px 0 var(--edge),0 7px 18px #652e1010;border:1px solid var(--edge);overflow:hidden}
+#hall button.launchBook{display:flex;flex-direction:column;width:100%;height:100%;text-align:left;padding:0;border:0;background:transparent;box-shadow:none;color:var(--ink);white-space:normal;transform:none}
+.bookFrame,.resultArt{display:block;position:relative;overflow:hidden;aspect-ratio:1.5;width:100%;background:#f7d9ac}
+.libraryArt{position:absolute;inset:0;display:block;overflow:hidden;transform:scale(1.032);transition:transform .3s}
+.libraryArt img{position:absolute;width:400%!important;height:400%!important;max-width:none!important;max-height:none!important;display:block}
+@media(hover:hover){.launchBook:hover .libraryArt{transform:scale(1.09)}}
+.libCopy{display:grid;padding:13px 15px 17px;gap:4px}
+.libCopy b{font-size:19px}
+.libCopy .line{font-size:13px;line-height:1.55;color:var(--muted);font-weight:500}
+.fresh,.libProgress{position:absolute;left:9px;bottom:8px;background:#412016cc;color:white;padding:4px 9px;border-radius:14px;font-size:12px}
+.fresh{top:10px;bottom:auto;background:#ba3929}
+#hall button.heart{position:absolute;right:4px;top:4px;padding:0;border-radius:50%;width:42px;height:42px;min-height:0;background:#fff9ebf5;color:#814a39;border:4px solid transparent;background-clip:padding-box;font:24px/1 Arial;box-shadow:none}
+#hall button.heart.loved{color:#ce362b}
+.libBlank{grid-column:1/-1;text-align:center;padding:32px}
+.resultArt{width:min(72%,260px);border-radius:18px;margin:auto}
+.sortList{max-height:52vh;overflow:auto;overscroll-behavior:contain}
+.recap{display:grid;grid-template-columns:1fr 1fr;gap:10px}.recap div{display:grid;gap:5px;padding:12px;background:#db9f5020;border-radius:14px}
+@media(min-width:1350px){#hall:not([hidden]){width:min(91vw,1700px)!important}#hall #homeShell #shelf{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(min-width:1750px){#hall #homeShell #shelf{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+@media(max-width:940px){#hall #homeShell #shelf{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:700px){#hall #homeShell #shelf{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.libCopy{padding:10px}.libCopy b{font-size:16px}.libCopy .line{font-size:12px}
+.libraryBar{margin:9px 0;gap:8px}.catTabs{width:100%;gap:4px}.catTabs button{flex:auto}
+#hall .libraryBar button{padding:6px 4px;font-size:13px;min-height:36px}
+.libTools{margin-left:auto}#hall .libTools button{padding:5px 13px}
+.fresh,.libProgress{font-size:10px;padding:3px 6px}
+}
+</style><script>window.pawStage(2)</script><script src="pi-games-home.js?v=dash2" onerror="window.pawStage(0)"></script></body></html>
