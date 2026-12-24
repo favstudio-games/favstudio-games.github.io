@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>更新修复 · 星屿</title>
+<style>
+body{margin:0;display:grid;min-height:100vh;place-items:center;background:radial-gradient(#ecd5b7 1px,transparent 1px) 0 0/18px 18px,#fff6e8;font:16px/1.7 system-ui;color:#593524}
+main{width:min(80%,360px);background:#fffdf5;padding:28px 16px;text-align:center;border:2px solid #eed3b5;border-radius:28px;box-shadow:0 7px #efd9bd}
+b{font-size:30px;color:#b84633}h1{font-size:22px}p{margin:8px}small{color:#80644c}button,a{display:inline-block;margin:16px 5px 0;padding:9px 15px;border-radius:22px;font:inherit;color:inherit;border:0;background:#f8e8ce;text-decoration:none}button{background:#a93f2d;color:white;cursor:pointer}[hidden]{display:none}
+</style>
+<main><b>ฅ^•ﻌ•^ฅ</b><h1>星屿 · 更新修复</h1><p role="status" id="msg">正在连接游戏厅…</p><small>只更新游戏文件，保留本机存档、装扮和照片。</small><div><button id="again" hidden>重新检查</button><a href="./">返回大厅</a></div></main>
+<script>
+const msg=document.querySelector('#msg'),again=document.querySelector('#again'),root=new URL('./',location.href).href
+async function read(file){
+ let ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000)
+ try{
+ const r=await fetch(root+file+'?pawCheck=1&retry='+Date.now(),{cache:'no-store',signal:ctl.signal})
+ if(r.status!==200)throw Error()
+ return [await r.clone().text(),r]
+ }finally{clearTimeout(t)}
+}
+async function fix(){
+ again.hidden=true
+ msg.textContent='正在核对线上版本…'
+ try{
+ const [html,page]=await read('index.html')
+ const v=html.match(/name="paw-build" content="([\w.-]+)"/)?.[1],file=html.match(/<script src="(pi-[\w.-]+\.js)[?"]/)?.[1]
+ if(!v||!file||!html.includes('</html>'))throw Error()
+ msg.textContent='正在检查游戏文件 · '+v
+ const [[js,script],[worker]]=await Promise.all([read(file),read('paw-sw.js')])
+ if(!js.includes('pawStage(3)')||!worker.includes(file)||!worker.includes("'"+v+"'"))throw Error()
+ msg.textContent='正在更新本机游戏文件…'
+ if('serviceWorker' in navigator&&'caches' in window){
+ try{
+ const reg=await navigator.serviceWorker.register('./paw-sw.js',{scope:'./',updateViaCache:'none'})
+ if(reg.scope===root){
+ const c=await caches.open('pawisles-'+v)
+ await Promise.all([c.put(root+'index.html',page),c.put(root+file,script)])
+ let w=reg.installing||reg.waiting
+ if(w)await new Promise(ok=>{w.addEventListener('statechange',()=>{if(['activated','redundant'].includes(w.state))ok()});setTimeout(ok,10000)})
+ reg.active?.postMessage('warm')
+ }
+ }catch{}
+ }
+ msg.textContent='已核对版本 '+v+'，正在进入大厅…'
+ location.replace('./index.html?retry=1&v='+v+'&t='+Date.now())
+ }catch{msg.textContent='暂时无法核对完整版本，请联网后重试。';again.hidden=false}
+}
+again.onclick=fix;fix()
+</script></html>

@@ -1,5 +1,5 @@
-const root=self.registration.scope,version='20261224.2',name='pawisles-'+version
-const home=root+'index.html',bundle=root+'pi-safe-2412b.js',extra=root+'paw-town.js',optional=["paw.webmanifest", "paw192.png", "paw512.png", "pi-bookA.webp", "pi-bookB.webp", "pi-charms.webp", "pi-covers.webp", "pi-maze0.webp", "pi-maze1.webp", "pi-maze2.webp", "pi-maze3.webp", "pi-maze4.webp", "pi-maze5.webp", "pi-meows.json", "pi-move0.webp", "pi-move1.webp", "pi-move2.webp", "pi-move3.webp", "pi-move4.webp", "pi-move5.webp", "pi-night.webp", "pi-room.webp", "pi-rsAtlas.webp", "pi-rsTown.webp", "pi-studio.webp", "pi-wool0.webp", "pi-wool1.webp", "pi-wool2.webp", "pi-wool3.webp", "pi-wool4.webp", "pi-wool5.webp"].map(n=>root+n)
+const root=self.registration.scope,version='20261224.3',name='pawisles-'+version
+const home=root+'index.html',bundle=root+'pi-isles16.js',extra=root+'paw-town.js',optional=["paw.webmanifest", "paw192.png", "paw512.png", "pi-bookA.webp", "pi-bookB.webp", "pi-covers.webp", "pi-joy.webp", "pi-maze0.webp", "pi-maze1.webp", "pi-maze2.webp", "pi-maze3.webp", "pi-maze4.webp", "pi-maze5.webp", "pi-meows.json", "pi-move0.webp", "pi-move1.webp", "pi-move2.webp", "pi-move3.webp", "pi-move4.webp", "pi-move5.webp", "pi-night.webp", "pi-room.webp", "pi-rsAtlas.webp", "pi-rsTown.webp", "pi-studio.webp", "pi-toys.webp", "pi-treats.webp", "pi-wool0.webp", "pi-wool1.webp", "pi-wool2.webp", "pi-wool3.webp", "pi-wool4.webp", "pi-wool5.webp"].map(n=>root+n)
 async function net(url,ms){
  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),ms)
  try{
@@ -35,7 +35,7 @@ function warm(){
  if(!warming)warming=(async()=>{
  let c=await caches.open(name)
  await populate(c)
- for(let k of await caches.keys())if(k.startsWith('pawisles-')&&k!==name&&['pawisles-24dec-gallery','pawisles-24dec-fit'].includes(k))await caches.delete(k)
+ for(let k of await caches.keys())if(k.startsWith('pawisles-')&&k!==name&&['pawisles-24dec-gallery','pawisles-24dec-fit','pawisles-20261224.2'].includes(k))await caches.delete(k)
  })().catch(()=>{}).finally(()=>{warming=null})
  return warming
 }
