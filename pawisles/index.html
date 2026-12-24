@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-games-home.js?v=dash2" as="script"><title>星屿 · 猫狗游戏屋</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="paw-build" content="20261224.2"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-safe-2412b.js?v=dash2" as="script"><title>星屿 · 猫狗游戏屋</title>
 <meta id="pageTint" name="theme-color" content="#fff6e9"><style>#splash{position:fixed;inset:0;top:0;bottom:0;left:0;right:0;z-index:2147483647;background:#fff6ea;color:#67422f;font:16px system-ui,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center}#splash button{margin:20px auto;padding:10px 22px;background:#99412e;color:white;border:none;border-radius:30px}#splash [hidden]{display:none!important}#splash progress{accent-color:#b34932;width:210px;max-width:72vw}#splash p{margin:12px auto;max-width:82vw;font-size:14px}</style>
 <div id="splash" role="status"><div>
 <svg width="96" height="88" viewBox="0 0 100 90"><path d="M21 71L50 85 79 71" fill="#c55038"/><path d="M12 37 Q4 -7 19 8L35 21Q50 16 65 21L81 8Q96 -7 88 37C107 94 -7 94 12 37" stroke="#b37650" stroke-width="2" fill="#fffdf8"/><path fill="#ffc2b3" d="M15 14L29 25L17 31ZM85 14L71 25L83 31Z"/><g stroke="#e9a339" stroke-width="3" fill="#402a21"><circle cx="32" cy="45" r="9"/><circle cx="68" cy="45" r="9"/></g><g fill="white"><circle cx="29" cy="42" r="3"/><circle cx="65" cy="42" r="3"/></g><path fill="#ee9280" d="M44 54H56L50 61Z"/></svg>
@@ -49,7 +49,10 @@ window.addEventListener('error',function(e){if(root.parentNode&&e.message)window
  scan(document.body)
  new MutationObserver(function(records){records.forEach(function(r){r.addedNodes.forEach(scan)})}).observe(document.body,{childList:true,subtree:true})
  })
- if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',function(){navigator.serviceWorker.register('./paw-sw.js').catch(function(){})})
+ if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',function(){navigator.serviceWorker.register('./paw-sw.js',{updateViaCache:'none'}).then(function(){
+ function warm(){if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage('warm')}
+ warm();navigator.serviceWorker.addEventListener('controllerchange',warm);window.addEventListener('online',warm)
+ }).catch(function(){})})
 })()
 </script><style>dialog:not([open]){display:none!important}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 48% 32%,#243456,transparent 68%),#10182c;color:#f6f7ff;font:15px system-ui,"Microsoft YaHei",sans-serif;display:grid;place-items:center}#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}#sky i{position:absolute;color:#d5e7ff}
@@ -2134,4 +2137,4 @@ body>#xpreview{position:fixed;inset:0;z-index:100001;display:block;width:100%;he
 .libTools{margin-left:auto}#hall .libTools button{padding:5px 13px}
 .fresh,.libProgress{font-size:10px;padding:3px 6px}
 }
-</style><script>window.pawStage(2)</script><script src="pi-games-home.js?v=dash2" onerror="window.pawStage(0)"></script></body></html>
+</style><script>window.pawStage(2)</script><script src="pi-safe-2412b.js?v=dash2" onerror="window.pawStage(0)"></script></body></html>
