@@ -1,8 +1,8 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="paw-build" content="20261224.3"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-isles16.js?v=dash2" as="script"><title>星屿 · 猫狗游戏屋</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="paw-build" content="20261228.1"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-paws28.js?v=dash2" as="script"><title>猫狗游戏屋</title>
 <meta id="pageTint" name="theme-color" content="#fff6e9"><style>#splash{position:fixed;inset:0;top:0;bottom:0;left:0;right:0;z-index:2147483647;background:#fff6ea;color:#67422f;font:16px system-ui,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center}#splash button{margin:20px auto;padding:10px 22px;background:#99412e;color:white;border:none;border-radius:30px}#splash [hidden]{display:none!important}#splash progress{accent-color:#b34932;width:210px;max-width:72vw}#splash p{margin:12px auto;max-width:82vw;font-size:14px}</style>
 <div id="splash" role="status"><div>
 <svg width="96" height="88" viewBox="0 0 100 90"><path d="M21 71L50 85 79 71" fill="#c55038"/><path d="M12 37 Q4 -7 19 8L35 21Q50 16 65 21L81 8Q96 -7 88 37C107 94 -7 94 12 37" stroke="#b37650" stroke-width="2" fill="#fffdf8"/><path fill="#ffc2b3" d="M15 14L29 25L17 31ZM85 14L71 25L83 31Z"/><g stroke="#e9a339" stroke-width="3" fill="#402a21"><circle cx="32" cy="45" r="9"/><circle cx="68" cy="45" r="9"/></g><g fill="white"><circle cx="29" cy="42" r="3"/><circle cx="65" cy="42" r="3"/></g><path fill="#ee9280" d="M44 54H56L50 61Z"/></svg>
-<div><b>星屿</b></div><p id="loadmsg">正在打开游戏厅…</p><progress id="loadstep" max="3" value="1"></progress>
+<div><b>猫狗游戏屋</b></div><p id="loadmsg">正在打开游戏厅…</p><progress id="loadstep" max="3" value="1"></progress>
 <button id="tryload" hidden onclick="location.reload()">重新加载</button><noscript>请在启用 JavaScript 的浏览器中打开。</noscript></div></div>
 <script>
 (function(){
@@ -1794,7 +1794,7 @@ html[data-theme=dark] :is(#shelf,.xcards,#xstage) :is(img,canvas,.art,.sceneCard
 
 <section id="hall" aria-label="游戏大厅">
  <div class="mast">
-  <div class="wordmark"><svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true"><use href="#print"/></svg><h1>星屿</h1><span>休闲游戏厅</span></div>
+  <div class="wordmark"><svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true"><use href="#print"/></svg><h1>猫狗游戏屋</h1><span>休闲游戏厅</span></div>
   <div class="hgroup">
    <button type="button" class="houseButton modeButton" id="hallTheme" aria-pressed="false" aria-label="切换到夜间模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.9 14.1A9.2 9.2 0 0 1 9.8 3.05 9.15 9.15 0 1 0 20.9 14.1Z"/><path class="moon" d="M17 3.5v5M14.5 6h5"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.8v2.4m0 15.6v2.4M1.8 12h2.4m15.6 0h2.4M4.8 4.8l1.7 1.7m11 11 1.7 1.7M4.8 19.2l1.7-1.7m11-11 1.7-1.7"/></g></svg></button><button type="button" class="houseButton meowButton" id="hallSound" aria-pressed="true" aria-label="关闭喵叫音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="noise" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="muted" d="m17 10 5 5m0-5-5 5"/></svg></button><button id="hallCode" aria-label="题号" title="题号"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 6 21M18 3l-3 18M4 9h17M3 15h17"/></svg><span>题号</span></button>
    <button id="hallStats" aria-label="战绩" title="战绩"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v7a5 5 0 0 1-10 0zM7 6H3q0 6 4 6m10 0q4 0 4-6h-4M12 16v4m-5 1h10"/></svg><span>战绩</span></button>
@@ -1829,7 +1829,7 @@ html[data-theme=dark] :is(#shelf,.xcards,#xstage) :is(img,canvas,.art,.sceneCard
 </section>
 <dialog id="closet" aria-label="小屋装扮"><header><strong>我的小屋</strong><b id="funds"></b><button id="shopClose">完成</button></header>
 <div id="shopTabs"></div><div class="shopGrid"><div class="try"><div id="fitting"></div><div id="sample"></div><p id="shopNote" role="status"></p><button id="redeem"></button></div><div id="stock"></div></div>
-<details><summary>怎么攒毛线球和亲密度？</summary><p>初始 60 球。解谜首通按难度奖励 10–80 球，无提示多得 20%。每日每题另奖 20 球，集齐四题再奖 50 球。快跑每 50 米得 5 球，冒险每拾取 3 球多得 1 球，每局最多 80 球。达成成就自动领奖。</p><p>通关、兑换和每天前三次摸猫增加亲密度。外观永久拥有，可随时卸下。进度保存在当前浏览器。</p></details></dialog>
+<details><summary>怎么攒毛线球和亲密度？</summary><p>初始 60 球。解谜按难度奖励 8～100 球，不用道具多得 30%。每日登录 15 球，首胜 10 球，每日挑战首胜 30 球。快跑每 50 米得 5 球，冒险每拾取 3 球多得 1 球，基础奖励每局最多 100 球。达成成就自动领奖。</p><p>通关、兑换和每天前三次摸猫增加亲密度。外观永久拥有，可随时卸下。进度保存在当前浏览器。</p></details></dialog>
 <section id="club" hidden>
 <div class="xbar"><button id="xhome">‹ 大厅</button><strong id="xname"></strong><button id="xmode">日 / 夜</button><button id="xhow">玩法</button></div>
 <div id="xcontrols"></div><div id="xstatus"></div>
@@ -2148,4 +2148,22 @@ body .libraryArt.pair img{width:200%!important;height:200%!important}
 @media(max-width:650px){.pawPairGame{width:min(100%,62svh)}.doubles{width:min(100%,69svh)}}
 @media(max-height:540px){.pawPairGame{width:min(100%,330px)}}
 #xstage .tile,.rack>div,.reserve button{grid-template-columns:100%;grid-template-rows:100%}
-.extraCharm{display:block;width:100%}html:not(.toysLoaded) body .extraCharm .trinket>img{display:block!important}</style><script>window.pawStage(2)</script><script src="pi-isles16.js?v=dash2" onerror="window.pawStage(0)"></script></body></html>
+.extraCharm{display:block;width:100%}html:not(.toysLoaded) body .extraCharm .trinket>img{display:block!important}</style><script>window.pawStage(2)</script><script src="pi-paws28.js?v=dash2" onerror="window.pawStage(0)"></script><style>#pouch{display:flex;gap:4px;align-items:center;justify-content:center;margin:6px auto;max-width:100%;z-index:100005;isolation:isolate;position:relative;flex:none;line-height:1.25}
+#pouch[hidden],#pNotice[hidden],#pouch.fold button:not(:first-child){display:none!important}
+#pouch button,.pRev{display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;min-height:37px;background:linear-gradient(#fffdf3,#ffe4bd);color:#593527;border:1px solid #c6925b;border-radius:14px;padding:6px 9px;box-shadow:0 2px #ab694b;font:700 14px/1.15 system-ui;cursor:pointer;touch-action:manipulation}
+#pouch button:disabled,.pRev:disabled{filter:grayscale(1);opacity:.62}
+#pouch b{color:#a83b29}#pouch .aim,.pRev{background:#22735e;color:white}#pouch .aim b{color:#fff}
+#pouch i{background:url(pi-toys.webp) 0 0/400% 400%;width:23px;height:23px}
+#pouch .pBal{background:#743e2c;color:#fff;border-color:#693526}
+.bagSpace{padding-bottom:60px!important}
+body>#pouch{position:fixed;bottom:max(5px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content}
+body>#pouch.fly{bottom:auto;top:max(62px,env(safe-area-inset-top));left:8px;transform:none;opacity:.93}
+#pouch.fly button{min-height:32px;font-size:12px;padding:5px}#pouch.fly i{display:none}#pouch.fly .pBal i{display:block;width:17px;height:17px}
+#pNotice{background:#473328ed;color:#fffbed;position:fixed;z-index:100010;top:16%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;border-radius:22px;padding:9px 16px;font-size:14px;pointer-events:none}
+[data-theme=dark] #pouch button:not(.aim){background:#503d39;color:#ffecd0}[data-theme=dark] #pouch b{color:#ffcc7c}
+@media(max-width:520px){#pouch button{font-size:12px;gap:2px;padding:5px}#pouch i{width:16px;height:16px}#pouch{gap:3px}}
+@media(max-width:380px){#pouch button{font-size:11px;padding:4px}#pouch button:not(:first-child) i{display:none}}
+@media(max-height:520px){body>#pouch.fly{top:44px}#pouch.fly button{min-height:25px}}
+
+#runCurtain .pRev{pointer-events:auto;position:relative;z-index:4;padding:6px 12px;min-height:30px}.pdpanel .pRev{margin-bottom:6px}
+</style></body></html>

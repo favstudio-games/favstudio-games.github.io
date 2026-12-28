@@ -1,5 +1,5 @@
-const root=self.registration.scope,version='20261224.3',name='pawisles-'+version
-const home=root+'index.html',bundle=root+'pi-isles16.js',extra=root+'paw-town.js',optional=["paw.webmanifest", "paw192.png", "paw512.png", "pi-bookA.webp", "pi-bookB.webp", "pi-covers.webp", "pi-joy.webp", "pi-maze0.webp", "pi-maze1.webp", "pi-maze2.webp", "pi-maze3.webp", "pi-maze4.webp", "pi-maze5.webp", "pi-meows.json", "pi-move0.webp", "pi-move1.webp", "pi-move2.webp", "pi-move3.webp", "pi-move4.webp", "pi-move5.webp", "pi-night.webp", "pi-room.webp", "pi-rsAtlas.webp", "pi-rsTown.webp", "pi-studio.webp", "pi-toys.webp", "pi-treats.webp", "pi-wool0.webp", "pi-wool1.webp", "pi-wool2.webp", "pi-wool3.webp", "pi-wool4.webp", "pi-wool5.webp"].map(n=>root+n)
+const root=self.registration.scope,version='20261228.1',name='pawisles-'+version
+const home=root+'index.html',bundle=root+'pi-paws28.js',extra=root+'paw-town28.js',optional=["paw.webmanifest", "paw192.png", "paw512.png", "pi-bookA.webp", "pi-bookB.webp", "pi-covers.webp", "pi-joy.webp", "pi-maze0.webp", "pi-maze1.webp", "pi-maze2.webp", "pi-maze3.webp", "pi-maze4.webp", "pi-maze5.webp", "pi-meows.json", "pi-move0.webp", "pi-move1.webp", "pi-move2.webp", "pi-move3.webp", "pi-move4.webp", "pi-move5.webp", "pi-night.webp", "pi-room.webp", "pi-rsAtlas.webp", "pi-rsTown.webp", "pi-studio.webp", "pi-toys.webp", "pi-treats.webp", "pi-wool0.webp", "pi-wool1.webp", "pi-wool2.webp", "pi-wool3.webp", "pi-wool4.webp", "pi-wool5.webp"].map(n=>root+n)
 async function net(url,ms){
  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),ms)
  try{
@@ -17,7 +17,7 @@ async function populate(c){
  await Promise.all([1,2,3].map(async()=>{while(list.length){
  let u=list.shift()
  try{if(await c.match(u))continue
- let old=await caches.match(u)
+ let old=u.endsWith('webmanifest')?null:await caches.match(u)
  await store(c,u,old||await net(u,12000))
  }catch{}
  }}))
@@ -35,7 +35,7 @@ function warm(){
  if(!warming)warming=(async()=>{
  let c=await caches.open(name)
  await populate(c)
- for(let k of await caches.keys())if(k.startsWith('pawisles-')&&k!==name&&['pawisles-24dec-gallery','pawisles-24dec-fit','pawisles-20261224.2'].includes(k))await caches.delete(k)
+ for(let k of await caches.keys())if(k.startsWith('pawisles-')&&k!==name&&['pawisles-24dec-gallery','pawisles-24dec-fit','pawisles-20261224.2','pawisles-20261224.3'].includes(k))await caches.delete(k)
  })().catch(()=>{}).finally(()=>{warming=null})
  return warming
 }
