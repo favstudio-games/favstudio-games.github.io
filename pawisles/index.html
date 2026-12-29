@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="paw-build" content="20261229.2"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-paws30.js?v=dash2" as="script"><title>猫狗游戏屋</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="paw-build" content="20261229.3"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-paws31.js?v=dash2" as="script"><title>猫狗游戏屋</title>
 <meta id="pageTint" name="theme-color" content="#fff6e9"><style>#splash{position:fixed;inset:0;top:0;bottom:0;left:0;right:0;z-index:2147483647;background:#fff6ea;color:#67422f;font:16px system-ui,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center}#splash button{margin:20px auto;padding:10px 22px;background:#99412e;color:white;border:none;border-radius:30px}#splash [hidden]{display:none!important}#splash progress{accent-color:#b34932;width:210px;max-width:72vw}#splash p{margin:12px auto;max-width:82vw;font-size:14px}</style>
 <div id="splash" role="status"><div>
 <svg width="96" height="88" viewBox="0 0 100 90"><path d="M21 71L50 85 79 71" fill="#c55038"/><path d="M12 37 Q4 -7 19 8L35 21Q50 16 65 21L81 8Q96 -7 88 37C107 94 -7 94 12 37" stroke="#b37650" stroke-width="2" fill="#fffdf8"/><path fill="#ffc2b3" d="M15 14L29 25L17 31ZM85 14L71 25L83 31Z"/><g stroke="#e9a339" stroke-width="3" fill="#402a21"><circle cx="32" cy="45" r="9"/><circle cx="68" cy="45" r="9"/></g><g fill="white"><circle cx="29" cy="42" r="3"/><circle cx="65" cy="42" r="3"/></g><path fill="#ee9280" d="M44 54H56L50 61Z"/></svg>
@@ -1926,7 +1926,7 @@ html[data-theme=dark] :is(#shelf,.xcards,#xstage) :is(img,canvas,.art,.sceneCard
  </div>
  </div>
   <div class="deskActions"><div class="tools" id="trailTools"><button id="trailUndo">撤销</button><button id="trailRedo">重做</button><button id="trailReset">重置</button><button id="trailHint">提示</button><button id="trailNext">换一局</button></div>
- <div id="trailMsg" role="status" aria-live="polite"></div>
+ <button id="trailFinish31" hidden></button><div id="trailMsg" role="status" aria-live="polite"></div>
  <div class="quiet" id="trailSave"></div>
 </div>
   <div class="deskSizer" role="group" aria-label="棋盘大小">
@@ -2052,7 +2052,7 @@ html[data-theme=dark] :is(#shelf,.xcards,#xstage) :is(img,canvas,.art,.sceneCard
 <dialog id="sharing"><h2>一起找猫</h2><p>和朋友交换题号，看看谁先找齐白猫。题号只分享棋盘，双方的标记和用时各自保留。支持 S 和 T 开头的题号。</p><input type="text" id="entry" maxlength="12" autocomplete="off"><div class="line"><button id="copy">复制题号</button><button id="load">打开题目</button><button onclick="this.closest('dialog').close()">返回</button></div><p id="feedback"></p></dialog>
 
 <dialog id="rules"><h2>白猫躲在哪儿？</h2><p>每行、每列、每个色区各藏着一只白猫。两只猫可以斜着挨在一起。标出所有藏身处就能过关。</p><p>默认点一下打 ×，再点一下标上猫咪，第三次清空。拖动可以连续打叉或擦除。右键可直接标猫或取消。</p><p>猫头像代表你的推断。听到喵声只表示标记成功，全部找对时才会结算。</p><p>点左侧行号或上方列号，给整行或整列批量打 ×。再点同一个编号，只撤回这一批叉号。猫头像、手动打的叉和另一方向的批量标记都会保留。每次批量操作都可以一步撤销。</p><p>标出一只猫后，同一行、同一列、同一色区的其他空格会出现深色圆点，表示自动排除。取消标记后，不再受限的圆点会自动消失。红框表示两只猫在同一行、同一列或同一色区。粗线分隔色块，每块都由上下左右相连的格子组成。每局最多只有一种颜色占一格。</p><p>入门和普通可以逐个找唯一候选格。困难和专家还需要观察某种颜色是否被限制在一行或一列，或某行、列是否只剩一种颜色。</p><p>大师需要两组联合占位，极限需要三组。例如三种颜色的候选格都集中在三列，其他色区的猫就不可能藏在这三列里。</p><p>选「标猫」或「排除」可以一步标记。选「假设」后，虚线框会标出改动的格子。点「回退」恢复原局，点「确认」保留改动。按 Ctrl+Z 撤销，Ctrl+Y 重做。</p><p>连续点击提示可逐步查看范围、推理和具体操作。每日题按设备日期更新。计时从首次操作开始，切到后台暂停。</p>
-<p>闯关可随时练习，题目和练习各自独立。无尽挑战按难度分别记录连续无提示通关的局数。首次通关前，同一题重置、重开或从分享码返回，已经用掉的时间和提示仍然计入成绩。</p><label><input type="checkbox" id="hover" checked> 悬停高亮行列与色区</label>
+<p>闯关可随时练习，题目和练习各自独立。无尽挑战按难度分别记录连续无提示通关的局数。首次通关前，同一题重置、重开或从分享码返回，已经用掉的时间和提示仍然计入成绩。</p><label><input type="checkbox" id="hover" checked> 悬停或轻触时高亮行列与色区</label>
 <label><input type="checkbox" id="fade" checked> 淡化已标猫的色区</label>
 <label><input id="auto" type="checkbox" checked> 自动标出排除位置</label><div class="row"><button onclick="this.closest('dialog').close()">回到棋盘</button></div></dialog>
 <dialog id="win"><svg class="winner" viewBox="0 0 1660 920" aria-hidden="true"><use href="#duo"/></svg><h2 id="foundCats">白猫都找到了！</h2><p id="result"></p><p id="newAwards"></p><div class="row"><button onclick="this.closest('dialog').close()">查看棋盘</button><button data-home>回大厅</button><button id="again">再来一局</button></div></dialog>
@@ -2148,7 +2148,7 @@ body .libraryArt.pair img{width:200%!important;height:200%!important}
 @media(max-width:650px){.pawPairGame{width:min(100%,62svh)}.doubles{width:min(100%,69svh)}}
 @media(max-height:540px){.pawPairGame{width:min(100%,330px)}}
 #xstage .tile,.rack>div,.reserve button{grid-template-columns:100%;grid-template-rows:100%}
-.extraCharm{display:block;width:100%}html:not(.toysLoaded) body .extraCharm .trinket>img{display:block!important}</style><script>window.pawStage(2)</script><script src="pi-paws30.js?v=dash2" onerror="window.pawStage(0)"></script><style>#pouch{display:flex;gap:4px;align-items:center;justify-content:center;margin:6px auto;max-width:100%;z-index:100005;isolation:isolate;position:relative;flex:none;line-height:1.25}
+.extraCharm{display:block;width:100%}html:not(.toysLoaded) body .extraCharm .trinket>img{display:block!important}</style><script>window.pawStage(2)</script><script src="pi-paws31.js?v=dash2" onerror="window.pawStage(0)"></script><style>#pouch{display:flex;gap:4px;align-items:center;justify-content:center;margin:6px auto;max-width:100%;z-index:100005;isolation:isolate;position:relative;flex:none;line-height:1.25}
 #pouch[hidden],#pNotice[hidden],#pouch.fold button:not(:first-child){display:none!important}
 #pouch button,.pRev{display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;min-height:37px;background:linear-gradient(#fffdf3,#ffe4bd);color:#593527;border:1px solid #c6925b;border-radius:14px;padding:6px 9px;box-shadow:0 2px #ab694b;font:700 14px/1.15 system-ui;cursor:pointer;touch-action:manipulation}
 #pouch button:disabled,.pRev:disabled{filter:grayscale(1);opacity:.62}
@@ -2375,4 +2375,87 @@ html[data-theme=dark] #club #xstage .beat-board .beat-row:not(.beat-hit) .beat-c
 #club[data-kind="8"] #xcontrols{margin:6px auto}
 }
 @media(max-width:355px){#club[data-kind="8"] #xcontrols button,#club[data-kind="8"] #xcontrols select{padding-inline:6px;font-size:12px}}
+</style><style>
+html #mini #gameBoard .bridgeBoard .bridgeIsland[data-kind31]{--ink31:#155f42;--rim31:#fdffdf}
+html #mini #gameBoard .bridgeBoard .bridgeIsland[data-kind31=error]{--ink31:#ad2827;--rim31:#ffebd6}
+html #mini #gameBoard .bridgeBoard .bridgeIsland[data-kind31=partial] .bridgeDisk{fill:#fff2d8df;stroke:#a4713c;stroke-width:1;vector-effect:non-scaling-stroke}
+html #mini #gameBoard .bridgeBoard .bridgeIsland[data-kind31=partial] text{color:#4b2917;fill:#4b2917!important;stroke:none!important}
+html #mini #gameBoard .bridgeBoard .bridgeIsland:not([data-kind31=partial]) .bridgeDisk{fill:var(--ink31);stroke:var(--rim31);stroke-width:1.65;vector-effect:non-scaling-stroke}
+html #mini #gameBoard .bridgeBoard .bridgeIsland:not([data-kind31=partial]) text{fill:#fff!important;stroke:none!important;font-weight:800}
+html #mini #gameBoard .bridgeBoard .bridgeIsland[data-kind31] .sign31 circle{fill:var(--ink31);stroke:var(--rim31);stroke-width:3}
+html #mini #gameBoard .bridgeBoard .bridgeIsland[data-kind31]:focus-visible .bridgeDisk{stroke:#1575ff;stroke-width:2.3}
+
+#main #board button.axis:not(.bad):not(.look):not(.hint){filter:none;box-shadow:inset 0 0 0 1.5px #67472c77}
+#main #board button.focus:not(.bad):not(.look):not(.hint):not(.draft){outline:2px solid #fffbe1;outline-offset:-3px}
+#main #board button.inConflict,#main #board button.bad{box-shadow:inset 0 0 0 2.6px #bd1c37}
+#main #board button.dot.newDot31:after{animation:spot31 .135s ease-out}
+@keyframes spot31{from{opacity:.22;transform:scale(.48)}to{opacity:1;transform:scale(1)}}
+#trail #trailFinish31:not([hidden]){display:block;margin:4px auto;padding:6px 14px;font-size:13px;color:#fff;background:#226b55;border:1px solid #104b3a;border-radius:18px}
+#trail #trailFinish31[hidden]{display:none}
+</style><style>
+#xstage .tri .tile:enabled:active{filter:none}
+#xstage .tri .tile:enabled[data-pile31]:after{content:attr(data-pile31);position:absolute;right:0;bottom:0;min-width:1.18em;line-height:1.25;font-size:clamp(10px,2vw,12px);font-weight:bold;color:#fff;border-radius:6px 0 6px 0;background:#724879}
+#xstage .tri .tile:enabled[data-pile31="叠"]:after{background:#347064}
+.tri .glide31{box-sizing:border-box;position:absolute;z-index:99;pointer-events:none;display:grid;place-items:center;background:#ffefcd;box-shadow:0 2px 4px #74342155;border-radius:18%}
+#club[data-kind="15"] #xcontrols select{min-width:0;max-width:48%;text-overflow:ellipsis}
+
+#club[data-kind="9"] .xgrid{overflow:hidden}
+#club[data-kind="9"] .xgrid button.pwr29 small.special31:first-of-type{position:absolute;right:1px;bottom:1px;font:900 clamp(11px,3.2vw,16px)/1.18 system-ui;text-align:center;background:#1c665a!important}
+#club[data-kind="9"] .xgrid button.pwr29[data-type31="3"] small.special31:first-of-type{background:#6e438e!important}
+#club[data-kind="9"] .xgrid button.pwr29[data-type31="4"] small.special31:first-of-type{background:#a83f24!important}
+#club .lock31{position:absolute;left:0;top:0;background:#643d30;color:white;font-size:11px;padding:2px;border-radius:4px}
+#club[data-kind="10"] .xgrid button.trade31[data-face29="0"]{outline:3px solid #ffce59;outline-offset:-3px}
+#club[data-kind="10"] .xgrid button.trade31[data-face29="0"]:after{position:absolute;content:"↔";font:bold 16px/1.1 system-ui;right:0;bottom:0;background:#ffe79a;color:#713f1f;border-radius:6px}
+</style><style>
+#club .fallZone .iconOrb31,#xpop .iconOrb31{width:34px!important;height:34px!important;display:block;box-shadow:none!important;outline:none!important;border:0!important}
+#club .fallRack>div{padding:2px 8px;gap:6px}#club .fallRack{gap:3px}
+#club .fallRack>div>svg,#club .fallRack>div>img{width:34px!important;height:34px!important;object-fit:contain}
+#xpop .guide31{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:410px;margin:auto}
+#xpop .guide31>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;background:#cf915522;border-radius:14px;font-size:12px}
+#xpop .guide31 .hidden31>div{filter:brightness(.28) grayscale(1);opacity:.46}
+#xpop .guide31>div>div>*{width:46px!important;height:46px!important;object-fit:contain}
+.bookY31{display:flex;justify-content:center;padding:3px;font-size:14px}
+@media(max-width:760px),(max-height:590px){
+ #club .fallZone{display:block}
+ #club .fallRack{display:flex;padding:13px 0 0;gap:1px;justify-content:center}
+ #club .fallRack b,#club .fallRack span{display:none}
+ #club .fallRack>div{padding:1px}
+ #club .fallRack>div>:is(svg,img,canvas),#club .fallZone .fallRack .iconOrb31{width:min(6.3vw,32px)!important;height:min(6.3vw,32px)!important}
+}
+</style><style>
+ .points31{position:absolute;left:0;width:100%;bottom:-1%;color:#fff7a8;font-size:.51em;letter-spacing:1px;text-shadow:0 1px 2px #8a3906,1px 0 #a3571c,-1px 0 #a3571c}
+ .spark31{position:absolute;pointer-events:none;z-index:5;width:1em;height:1em;line-height:1;margin:-.5em;font-size:clamp(13px,4vw,24px);color:#fff59b;text-shadow:0 1px 2px #bc6016}
+ #club .cube{contain:layout style}
+ html[data-motion="1"] :is(.patchStar29,.dustPuff,.sleepz,.burst){display:none!important}
+ html[data-motion="0"] *{scroll-behavior:auto!important}
+ </style><style>
+ #club .boxParquet button.chosen31{outline:3px solid #2e775a;outline-offset:-3px;z-index:2}
+ #club .boxParquet button[data-push31]::after{content:attr(data-push31);position:absolute;inset:12%;aspect-ratio:1;background:#226e58;color:#fff9ea;border:1px solid white;display:grid;place-items:center;border-radius:50%;font:900 clamp(14px,4.6vw,25px)/1 system-ui;z-index:4;box-shadow:0 1px 3px #452c24a6}
+ .lens31:not([hidden]){position:fixed;pointer-events:none;z-index:8000;display:grid;grid-template-columns:repeat(3,30px);gap:2px;background:var(--cream,#fff8ea);border:2px solid #a97852;border-radius:14px;padding:6px;color:var(--ink);box-shadow:0 4px 18px #48271344}
+ .lens31 b{grid-column:1/-1;text-align:center;font-size:12px}.lens31 i{height:30px;display:grid;place-items:center;border-radius:4px;font:bold 20px system-ui;color:#593e32}.target31{outline:2px solid #f49a3d}
+ #xtray.empty31:before{content:"本组已放完，请切换分类";font-size:13px;color:var(--ink);display:block;min-width:95px;padding:10px}
+ .beat-cell.beat-holding:after{content:"";position:absolute;bottom:8%;left:10%;width:80%;height:6px;background:#ffe082;border-radius:6px;transform-origin:left;animation:press31 .215s linear forwards}
+ @keyframes press31{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ </style><style>.growth31{max-width:570px;margin:14px auto 18px;padding:10px 14px 15px;border-radius:19px;background:var(--cream);border:1px solid var(--line)}
+.journalRow31,.poseRow31{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:7px 0;font-size:14px;flex-wrap:wrap}
+.poseRow31{margin:0}.poseRow31 button{flex:1;white-space:nowrap;font-size:13px}
+.gauge31{height:8px;border-radius:6px;background:#ac7b562b;margin:10px 0 14px;overflow:hidden}
+.gauge31>div{height:100%;background:linear-gradient(90deg,#ec8963,#f5c771);border-radius:6px}
+.journalGrid31{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 17px}
+#xpop .medal31{padding:3px 3px 6px;min-width:0;display:grid;align-content:start;font-size:13px;line-height:1.4;gap:3px;border-radius:12px}
+.medal31 small{font-size:11px}
+#xpop .medal31.earned31{border-color:#c19358;background:#efb14c24}
+.earned31{color:#227356}html[data-theme=dark] .earned31{color:#8bdabd}
+.medal31:not(.earned31) .libraryArt{filter:grayscale(.85);opacity:.72}
+.thumb31,.medalHero31,.wall31{display:block;position:relative;aspect-ratio:1.54;overflow:hidden;border-radius:9px}
+.medalHero31{width:min(220px,68%);margin:10px auto}
+#xpop .medal31 .thumb31,#xpop .medalHero31{background:#fae1b9}
+#playRoom .wall31{position:absolute;top:19%;left:3%;width:16%;border:3px solid #a56646;box-shadow:0 3px 1px #46221e54;transform:rotate(-4deg);pointer-events:none}
+#playRoom .garland31{position:absolute;inset:0 0 auto;pointer-events:none}
+#playRoom .poseToy31{position:absolute;bottom:12%;left:46%;width:12%;font-size:17px;font-weight:bold;color:#71442b;text-shadow:0 1px #fff}
+#playRoom.dream31 .poseToy31{bottom:62%;left:42%}
+#playRoom.wave31 .petCat{transform:rotate(-13deg)}#playRoom.hug31 .petCat{transform:translateX(31px) rotate(6deg)}#playRoom.hug31 .petDog{transform:translateX(-33px) rotate(-7deg)}
+#playRoom.hop31 .petCat{transform:translate(34px,-12px) rotate(19deg)}#playRoom.dream31 .petCat{transform:translateY(16px) rotate(18deg)}
+#homeShell .task button{min-width:0;white-space:normal;font-size:14px;text-align:left}
+@media(max-width:510px){.poseRow31{display:grid;grid-template-columns:repeat(2,1fr)}#xpop .medal31{font-size:12px}#homeShell .task{gap:5px;flex-wrap:wrap}#homeShell .task button{font-size:12px;max-width:68%}.journalRow31{font-size:13px}}
 </style></body></html>
