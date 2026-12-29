@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="paw-build" content="20261229.1"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-paws29.js?v=dash2" as="script"><title>猫狗游戏屋</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="paw-build" content="20261229.2"><link rel="manifest" href="paw.webmanifest"><link rel="apple-touch-icon" href="paw192.png"><link rel="preload" href="pi-paws30.js?v=dash2" as="script"><title>猫狗游戏屋</title>
 <meta id="pageTint" name="theme-color" content="#fff6e9"><style>#splash{position:fixed;inset:0;top:0;bottom:0;left:0;right:0;z-index:2147483647;background:#fff6ea;color:#67422f;font:16px system-ui,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center}#splash button{margin:20px auto;padding:10px 22px;background:#99412e;color:white;border:none;border-radius:30px}#splash [hidden]{display:none!important}#splash progress{accent-color:#b34932;width:210px;max-width:72vw}#splash p{margin:12px auto;max-width:82vw;font-size:14px}</style>
 <div id="splash" role="status"><div>
 <svg width="96" height="88" viewBox="0 0 100 90"><path d="M21 71L50 85 79 71" fill="#c55038"/><path d="M12 37 Q4 -7 19 8L35 21Q50 16 65 21L81 8Q96 -7 88 37C107 94 -7 94 12 37" stroke="#b37650" stroke-width="2" fill="#fffdf8"/><path fill="#ffc2b3" d="M15 14L29 25L17 31ZM85 14L71 25L83 31Z"/><g stroke="#e9a339" stroke-width="3" fill="#402a21"><circle cx="32" cy="45" r="9"/><circle cx="68" cy="45" r="9"/></g><g fill="white"><circle cx="29" cy="42" r="3"/><circle cx="65" cy="42" r="3"/></g><path fill="#ee9280" d="M44 54H56L50 61Z"/></svg>
@@ -2148,7 +2148,7 @@ body .libraryArt.pair img{width:200%!important;height:200%!important}
 @media(max-width:650px){.pawPairGame{width:min(100%,62svh)}.doubles{width:min(100%,69svh)}}
 @media(max-height:540px){.pawPairGame{width:min(100%,330px)}}
 #xstage .tile,.rack>div,.reserve button{grid-template-columns:100%;grid-template-rows:100%}
-.extraCharm{display:block;width:100%}html:not(.toysLoaded) body .extraCharm .trinket>img{display:block!important}</style><script>window.pawStage(2)</script><script src="pi-paws29.js?v=dash2" onerror="window.pawStage(0)"></script><style>#pouch{display:flex;gap:4px;align-items:center;justify-content:center;margin:6px auto;max-width:100%;z-index:100005;isolation:isolate;position:relative;flex:none;line-height:1.25}
+.extraCharm{display:block;width:100%}html:not(.toysLoaded) body .extraCharm .trinket>img{display:block!important}</style><script>window.pawStage(2)</script><script src="pi-paws30.js?v=dash2" onerror="window.pawStage(0)"></script><style>#pouch{display:flex;gap:4px;align-items:center;justify-content:center;margin:6px auto;max-width:100%;z-index:100005;isolation:isolate;position:relative;flex:none;line-height:1.25}
 #pouch[hidden],#pNotice[hidden],#pouch.fold button:not(:first-child){display:none!important}
 #pouch button,.pRev{display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;min-height:37px;background:linear-gradient(#fffdf3,#ffe4bd);color:#593527;border:1px solid #c6925b;border-radius:14px;padding:6px 9px;box-shadow:0 2px #ab694b;font:700 14px/1.15 system-ui;cursor:pointer;touch-action:manipulation}
 #pouch button:disabled,.pRev:disabled{filter:grayscale(1);opacity:.62}
@@ -2357,4 +2357,22 @@ body[data-motion="off"] .patchStar29{display:none}
 html[data-theme=dark] #club #xstage .beat-board .beat-row:not(.beat-hit) .beat-cell.target img{filter:brightness(0) invert(95%) sepia(16%) saturate(700%) hue-rotate(325deg) drop-shadow(0 2px 0 #30130088)}
 #club[data-beat29] .beat-board .beat-row:not(.beat-hit) .beat-cell.target img{pointer-events:none;object-fit:contain}
 #club[data-beat29] .beat-board .beat-cell b{pointer-events:none}
+</style><style>
+    #trail #trailLevels{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+    #trail #trailLevels button{width:100%;font-size:13px}
+    @media(max-width:550px){
+    #trail #trailLevels{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #trail #trailLevels button{min-height:36px;flex-direction:row;gap:3px;font-size:12px}}
+    </style><style>
+#club[data-kind="8"] .boxTabs30{display:flex;align-items:center;justify-content:center;gap:5px}
+#club[data-kind="8"] .boxTabs30 button{padding-inline:14px}
+.boxCode30{width:100%;font:700 19px/1.4 monospace;letter-spacing:1px;padding:10px;border-radius:12px;text-align:center;color:inherit;background:transparent;border:2px solid #bd9869;box-sizing:border-box}
+@media(max-width:840px){
+#club[data-kind="8"] .boxTabs30{flex:1 0 100%}
+#club[data-kind="8"] #xcontrols button,#club[data-kind="8"] #xcontrols select{font-size:13px;min-height:34px;padding:5px 9px}
+#club[data-kind="8"] #xcontrols .boxTabs30 button{padding-inline:13px}
+#club[data-kind="8"] #xnote,#club[data-kind="8"] #xstatus{margin:3px auto;font-size:13px}
+#club[data-kind="8"] #xcontrols{margin:6px auto}
+}
+@media(max-width:355px){#club[data-kind="8"] #xcontrols button,#club[data-kind="8"] #xcontrols select{padding-inline:6px;font-size:12px}}
 </style></body></html>
